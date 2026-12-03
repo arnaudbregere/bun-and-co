@@ -137,10 +137,11 @@ Toute contribution qui ajoute de l'interface respecte le RGAA 4.1. Un composant 
 accès clavier, sans étiquette ou sans contraste suffisant est refusé, même si ses tests
 unitaires passent.
 
-Les commandes listées plus haut ne couvrent pas tout le référentiel. Quinze critères
-échappent à l'outillage, et le lot 6 a livré le ticket avec onze contrôles verts et une
-non-conformité au test 13.1.3, demande #142. Ces quinze critères, leur méthode de
-vérification et leur état écran par écran vivent dans `docs/audit-rgaa.md`.
+Les commandes listées plus haut ne couvrent pas tout le référentiel. Une part de ses
+critères échappe à l'outillage, et le lot 6 a livré le ticket avec onze contrôles verts et
+une non-conformité au test 13.1.3, demande #142. Ces critères, leur méthode de
+vérification et leur état écran par écran vivent dans `docs/audit-rgaa.md`, seul endroit du
+dépôt qui en porte la liste et le compte.
 
 **Condition de livraison.** Une demande de fusion qui ajoute un écran ou un composant
 interactif renseigne les lignes de la grille qu'elle touche, et dit lesquelles dans sa

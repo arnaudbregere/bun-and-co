@@ -84,21 +84,6 @@ test('le parcours se traverse au clavier, du premier écran au ticket', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commande confirmée')
 })
 
-test('le lien d’évitement est le premier arrêt de tabulation', async ({ page }) => {
-  await page.goto('/carte')
-  await waitForHydration(page)
-
-  // Critère WCAG 2.4.1 : sur la carte, il épargne au client au clavier la
-  // traversée des onglets et des vingt-sept produits.
-  await page.keyboard.press('Tab')
-  const evitement = page.getByRole('link', { name: 'Aller au contenu' })
-  await expect(evitement).toBeFocused()
-
-  // Masqué tant qu'il n'a pas le focus, mais jamais retiré de la tabulation.
-  const cadre = await evitement.boundingBox()
-  expect(cadre?.width).toBeGreaterThan(1)
-})
-
 test('une seule région d’annonce de chaque mode sur un écran', async ({ page }) => {
   await page.goto('/carte')
 

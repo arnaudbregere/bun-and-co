@@ -130,10 +130,11 @@ Outillé, à chaque demande de fusion : axe-core sur chaque écran traversé, `p
 sur les paires déclarées, `eslint-plugin-vuejs-accessibility` sur les gabarits, et le
 détecteur Impeccable sur le rendu construit.
 
-Manuel, sur la grille : les quinze critères qu'aucun outil ne juge, dont les limites de
-temps, l'ordre de tabulation, la pertinence des alternatives et des étiquettes, le texte à
-200 %, le contenu à 320 pixels de large, et l'écoute au lecteur d'écran. La grille nomme
-les quinze et la méthode de chacun.
+Manuel, sur la grille : les critères qu'aucun outil ne juge, dont les limites de temps,
+l'ordre de tabulation, la pertinence des alternatives et des étiquettes, le texte à 200 %,
+le contenu à 320 pixels de large, et l'écoute au lecteur d'écran. `docs/audit-rgaa.md` les
+nomme un par un, avec la méthode de chacun, et porte seul leur compte : il a changé une
+fois, et un nombre répété dans quatre fichiers aurait vieilli dans trois.
 
 Le RGAA 4.1 transpose WCAG 2.1 niveau AA. Le projet visant WCAG 2.2 niveau AA, quatre
 critères ajoutés par la version 2.2 s'appliquent en plus du référentiel : 2.4.11 sur le
