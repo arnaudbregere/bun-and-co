@@ -8,7 +8,8 @@ produits, panier, paiement simulé et édition d'un ticket avec numéro de comma
 ## Objectifs
 
 - Un parcours utilisateur crédible, utilisable au doigt comme au clavier.
-- Une conformité RGAA 4.1 vérifiée en continu, pas constatée à la fin.
+- Une conformité RGAA 4.1 dont la part outillée est vérifiée à chaque demande de fusion,
+  et la part manuelle tenue dans une grille d'audit.
 - Une logique métier pure, testée sans DOM, séparée de l'affichage.
 - Un historique de commits lisible, un lot fonctionnel à la fois.
 
@@ -152,9 +153,17 @@ contrastes, l'accès clavier complet, la visibilité de la prise de focus, la re
 changements de contexte au lecteur d'écran, l'étiquetage des options produit, la limite de
 temps d'inactivité de la borne et une taille de cible tactile minimale de 44 × 44 pixels.
 
-Trois contrôles tournent à chaque demande de fusion : la vérification des contrastes de la
-palette, les règles d'accessibilité d'ESLint sur le balisage, et un audit axe-core sur
-chaque écran traversé par les tests end-to-end.
+Quatre contrôles tournent à chaque demande de fusion : la vérification des contrastes de
+la palette, les règles d'accessibilité d'ESLint sur le balisage, un audit axe-core sur
+chaque écran traversé par les tests end-to-end, et le détecteur de design Impeccable sur
+le rendu construit.
+
+Ils ne couvrent pas tout le référentiel. Quinze critères ne se laissent juger par aucun
+outil — les limites de temps, l'ordre de tabulation, la pertinence d'une alternative ou
+d'une étiquette, le texte à 200 %, le contenu à 320 pixels de large. Ceux-là se vérifient
+à la main, et leur état écran par écran est tenu dans `docs/audit-rgaa.md`. Le lot 6 a
+livré l'écran de ticket avec onze contrôles verts et une non-conformité au test 13.1.3 :
+la grille existe pour que cet écart soit visible plutôt que supposé absent.
 
 ## Référencement
 
@@ -224,8 +233,9 @@ rendu déjà construit, ce que fait le pipeline.
 | 10 — Référencement | à venir |
 
 Les règles de contribution sont dans `CONTRIBUTING.md`, les règles de conception dans
-`DESIGN.md`, les règles non négociables dans `.specify/memory/constitution.md`, et la
-spécification de référence dans `specs/001-parcours-commande/spec.md`.
+`DESIGN.md`, les règles non négociables dans `.specify/memory/constitution.md`, la
+spécification de référence dans `specs/001-parcours-commande/spec.md`, et la grille
+d'audit d'accessibilité dans `docs/audit-rgaa.md`.
 
 ## Licence
 

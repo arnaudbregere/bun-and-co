@@ -4,8 +4,21 @@
 
 ### I. Accessibilité RGAA 4.1 (NON NÉGOCIABLE)
 
-Le référentiel appliqué est le RGAA 4.1. La conformité se vérifie à chaque contribution,
-jamais en fin de projet.
+Le référentiel appliqué est le RGAA 4.1. La conformité se vérifie contribution par
+contribution, et non en fin de projet. Cette vérification a deux parts, qui ne se
+substituent pas l'une à l'autre.
+
+La part outillée s'exécute à chaque demande de fusion : audit axe-core sur chaque écran
+traversé, contrastes de la palette, règles d'accessibilité de l'analyse statique,
+détecteur de design sur le rendu construit. Un pipeline rouge bloque la fusion.
+
+La part manuelle porte les critères qu'aucun outil ne juge, dont les limites de temps, la
+cohérence de l'ordre de tabulation et la pertinence des alternatives et des étiquettes.
+Leur état écran par écran est tenu dans `docs/audit-rgaa.md`, et une contribution qui
+ajoute un écran ou un composant interactif renseigne les lignes qu'elle touche.
+
+Un pipeline vert ne vaut pas conformité, et aucun texte du dépôt ne doit le laisser
+entendre.
 
 Tout élément interactif est atteignable et actionnable au clavier seul, dans un ordre de
 tabulation conforme à l'ordre visuel. La prise de focus est toujours visible : une règle
@@ -159,6 +172,21 @@ document.
 
 ## Historique des amendements
 
+### 1.2.0 — 2026-12-03
+
+Principe I : la formule « la conformité se vérifie à chaque contribution, jamais en fin de
+projet » ne décrivait pas une pratique tenable, et le lot 6 l'a montré. L'écran de ticket a
+été livré avec onze contrôles verts et une non-conformité au test RGAA 13.1.3, qu'aucun
+outil du pipeline ne pouvait détecter : axe-core ne teste pas les limites de temps.
+
+Le principe distingue désormais la part outillée, exécutée à chaque demande de fusion, de
+la part manuelle tenue dans `docs/audit-rgaa.md`. L'exigence n'est pas abaissée : elle est
+rendue vérifiable, et la phrase qui laissait croire qu'un pipeline vert valait conformité
+est retirée.
+
+Incrément mineur : aucun principe n'est supprimé ni redéfini de façon incompatible, le
+principe I est précisé et sa mise en œuvre explicitée.
+
 ### 1.1.0 — 2026-11-24
 
 Principe III : l'interdiction portait sur toute route serveur Nitro, ce qui confondait le
@@ -172,4 +200,4 @@ Ajout de la section « Règles de calcul », qui impose les montants en centimes
 Incrément mineur : aucun principe n'est supprimé ni redéfini de façon incompatible, une
 section est ajoutée et une autre précisée.
 
-**Version** : 1.1.0 | **Ratifiée** : 2026-11-24 | **Dernier amendement** : 2026-11-24
+**Version** : 1.2.0 | **Ratifiée** : 2026-11-24 | **Dernier amendement** : 2026-12-03
