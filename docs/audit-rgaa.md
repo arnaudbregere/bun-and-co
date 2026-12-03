@@ -135,13 +135,13 @@ Thèmes 10 à 13 :
 
 | Écran | 10.4 | 10.7 | 10.11 | 11.1 | 11.2 | 11.10 | 12.7 | 12.8 | 12.9 | 12.11 | 13.1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| veille | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| mode | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| carte | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| produit | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| panier | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| paiement | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
-| ticket | `?` | `ok` | `?` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| veille | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| mode | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| carte | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| produit | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| panier | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| paiement | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
+| ticket | `ok` | `ok` | `ok` | `?` | `?` | `?` | `ok` | `?` | `ok` | `?` | `?` |
 | atelier | `?` | `?` | `?` | `?` | `?` | `?` | `?` | `?` | `?` | `?` | `?` |
 
 Critères WCAG 2.2 hors référentiel :
@@ -282,6 +282,35 @@ et leur cible utile plus de mille pixels de large. Le lien d'évitement garde un
 le focus il mesure 233 × 60.
 Suite : — ; le seuil est tenu par le pipeline, la règle `target-size` d'axe-core étant
 expérimentale et absente de l'exécution par défaut.
+
+### Les sept écrans — critères 10.4 et 10.11
+
+État : ok pour les deux
+Vérifié le : 2026-12-03
+Méthode : `tests/e2e/zoom.spec.ts`, Chromium sous Playwright. Pour 10.4, taille de police
+de la racine portée à 200 % dans le cadre de la borne, 1080 × 1920 ; pour 10.11, cadre de
+320 × 256 à taille de texte normale. Dans les deux cas, mesure de la largeur du document
+contre celle du cadre, et recherche des conteneurs à débordement masqué dont le contenu
+dépasse.
+Constat : aucun débordement horizontal, aucun contenu coupé, dans aucun des deux cas. Le
+mobile first y est pour quelque chose : les media queries du projet n'emploient que
+`min-width`, donc le cadre de 320 pixels est la mise en page de base et non un cas limite.
+L'agrandissement est reproduit par la taille de police de la racine, et non par un zoom de
+page : c'est le réglage de l'utilisateur que le critère cible, et la couche `elements`
+laisse `html` sans taille en pixels pour que ce réglage s'applique.
+Suite : —
+
+**Observation, hors des deux critères.** Le cumul des deux conditions — 320 pixels de
+large *et* 200 % de texte — déborde sur les sept écrans, de 10 pixels sur le panier à 245
+sur la fiche produit. Les coupables sont les images de produit et les prix, dont la largeur
+suit l'échelle en `rem`. Aucun des deux critères ne demande ce cumul : 10.11 se teste à
+taille de texte normale, et 10.4 dans le cadre du contenu. Ce n'est donc pas une
+non-conformité, et aucune assertion ne l'exige — un test plus strict que le référentiel
+imposerait un travail que personne n'a décidé. Le constat est ici pour qu'une décision
+future se prenne sur un chiffre et non sur une impression.
+
+L'atelier n'est pas couvert par ces deux relevés : c'est une page de vérification longue,
+qu'aucun client ne traverse, et son reflow n'engage personne.
 
 ### Les sept écrans — critère 12.8
 
