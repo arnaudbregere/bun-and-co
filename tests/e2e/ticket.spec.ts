@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // Écran de ticket, demande #127. Le titre et l'absence de retour sont vérifiés
 // par `parcours.spec.ts` ; ce fichier porte ce qui lui est propre : le numéro,
@@ -152,9 +152,7 @@ test('un ticket sans commande ne laisse pas le client en cul-de-sac', async ({ p
 test('le ticket ne présente aucune violation détectée par axe', async ({ page }) => {
   await avecUnTicket(page)
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })

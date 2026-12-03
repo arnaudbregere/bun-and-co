@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // Limite d'inactivité, demande #128, exigences EF-035 à EF-038 et EF-045.
 //
@@ -196,9 +196,7 @@ test('l’avertissement passe l’audit axe-core', async ({ page }) => {
   await secondes(page, 90)
   await expect(avertissement(page)).toBeVisible()
 
-  const audit = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze()
+  const audit = await violationsAxe(page)
 
-  expect(audit.violations).toEqual([])
+  expect(audit).toEqual([])
 })

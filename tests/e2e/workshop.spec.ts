@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // L'atelier rassemble tous les composants livrés. Un audit sur cette page couvre
 // donc, en une fois, ce que chaque composant apporte de balisage — et il le fait
@@ -10,11 +10,9 @@ import { waitForHydration } from './hydration'
 test('l’atelier ne présente aucune violation détectée par axe', async ({ page }) => {
   await page.goto('/workshop')
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })
 
 test('chaque bouton de l’atelier est atteignable au clavier', async ({ page }) => {

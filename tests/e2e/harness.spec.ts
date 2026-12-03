@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { violationsAxe } from './axe'
 
 // Test témoin du harnais end-to-end. Il vérifie que le serveur démarre, que la
 // page se rend et que l'audit d'accessibilité s'exécute. Les parcours de
@@ -14,11 +14,9 @@ test('la page d’accueil se rend', async ({ page }) => {
 test('la page d’accueil ne présente aucune violation détectée par axe', async ({ page }) => {
   await page.goto('/')
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })
 
 test('la langue du document est déclarée', async ({ page }) => {

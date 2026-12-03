@@ -60,9 +60,11 @@ axe-core est appelé avec les étiquettes `wcag2a`, `wcag2aa`, `wcag21a`, `wcag2
 
 Deux réserves sur cette colonne, à ne pas perdre de vue pendant l'audit :
 
-- `tests/e2e/inactivite.spec.ts` appelle axe-core sans l'étiquette `wcag22aa`, là où les
-  autres fichiers l'incluent. Le dialogue d'inactivité est donc audité sur un jeu de
-  règles plus étroit que le reste du parcours, ce que traite la demande #157 ;
+- la liste des étiquettes passées à axe-core vit désormais dans `tests/e2e/axe.ts`, et
+  nulle part ailleurs. Recopiée dans huit appels, elle avait divergé une fois :
+  `inactivite.spec.ts` omettait `wcag22aa`, et le dialogue d'inactivité était jugé sur un
+  jeu plus étroit que le reste du parcours. Corrigé par la demande #157, sans qu'aucune
+  violation n'apparaisse — l'écart portait sur la couverture, pas sur le composant ;
 - le détecteur Impeccable ne voit que l'état initial des pages. Les états d'interaction
   relèvent de la demande #154.
 
@@ -280,8 +282,16 @@ de son étiquette, un clic sur l'étiquette activant le contrôle : les cases me
 et leur cible utile plus de mille pixels de large. Le lien d'évitement garde une boîte de
 38 × 30 hors focus, découpée par `clip-path` et donc hors d'atteinte de tout pointeur ; avec
 le focus il mesure 233 × 60.
-Suite : — ; le seuil est tenu par le pipeline, la règle `target-size` d'axe-core étant
-expérimentale et absente de l'exécution par défaut.
+Suite : —
+
+**Correction du 3 décembre 2026, demande #157.** Ce relevé affirmait d'abord qu'aucun outil
+ne couvrait le critère, la règle `target-size` d'axe-core étant expérimentale. C'est faux :
+axe-core 4.14.1 l'évalue dès que l'étiquette `wcag22aa` est passée, et elle passait sur les
+quinze cibles de la carte. Le pipeline tenait donc déjà le seuil du critère, 24 × 24. Ce que
+`cibles.spec.ts` ajoute reste : le seuil du projet, 44 × 44, soit près du double ; la cible
+utile d'une case à cocher, qu'axe-core mesure sur la seule case ; et les écrans assemblés.
+Le dialogue d'inactivité, lui, n'avait bien aucune barrière, son audit omettant
+`wcag22aa`.
 
 ### Les sept écrans — critères 10.4 et 10.11
 
