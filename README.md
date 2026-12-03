@@ -158,9 +158,10 @@ la palette, les règles d'accessibilité d'ESLint sur le balisage, un audit axe-
 chaque écran traversé par les tests end-to-end, et le détecteur de design Impeccable sur
 le rendu construit.
 
-Ils ne couvrent pas tout le référentiel. Quinze critères ne se laissent juger par aucun
-outil — les limites de temps, l'ordre de tabulation, la pertinence d'une alternative ou
-d'une étiquette, le texte à 200 %, le contenu à 320 pixels de large. Ceux-là se vérifient
+Ils ne couvrent pas tout le référentiel. Une part de ses critères ne se laisse juger par
+aucun outil — les limites de temps, l'ordre de tabulation, la pertinence d'une alternative
+ou d'une étiquette, la visibilité de la prise de focus, le texte à 200 %, le contenu à
+320 pixels de large. Ceux-là se vérifient
 à la main, et leur état écran par écran est tenu dans `docs/audit-rgaa.md`. Le lot 6 a
 livré l'écran de ticket avec onze contrôles verts et une non-conformité au test 13.1.3 :
 la grille existe pour que cet écart soit visible plutôt que supposé absent.
