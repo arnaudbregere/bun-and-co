@@ -148,18 +148,20 @@ Critères WCAG 2.2 hors référentiel :
 
 | Écran | 2.4.11 | 2.5.7 | 2.5.8 | 3.2.6 |
 | --- | --- | --- | --- | --- |
-| veille | `ok` | `?` | `?` | `?` |
-| mode | `ok` | `?` | `?` | `?` |
-| carte | `ok` | `?` | `?` | `?` |
-| produit | `ok` | `?` | `?` | `?` |
-| panier | `ok` | `?` | `?` | `?` |
-| paiement | `ok` | `?` | `?` | `?` |
-| ticket | `ok` | `?` | `?` | `?` |
-| atelier | `?` | `?` | `?` | `?` |
+| veille | `ok` | `?` | `ok` | `?` |
+| mode | `ok` | `?` | `ok` | `?` |
+| carte | `ok` | `?` | `ok` | `?` |
+| produit | `ok` | `?` | `ok` | `?` |
+| panier | `ok` | `?` | `ok` | `?` |
+| paiement | `ok` | `?` | `ok` | `?` |
+| ticket | `ok` | `?` | `ok` | `?` |
+| atelier | `?` | `?` | `ok` | `?` |
 
-L'atelier reste entièrement en `?` sur les relevés de la demande #150 : `clavier.spec.ts`
-couvre les sept écrans assemblés, et `workshop.spec.ts` couvre les composants un à un. Le
-parcours clavier de l'atelier lui-même n'a pas été relevé.
+L'atelier n'est pas couvert par les relevés de la demande #150 : `clavier.spec.ts` couvre
+les sept écrans assemblés, et `workshop.spec.ts` couvre les composants un à un, mais le
+parcours clavier de l'atelier lui-même n'a pas été relevé. Il est en revanche couvert pour
+le critère 2.5.8 : un composant y est livré avant d'atteindre un écran, donc une cible trop
+petite y est arrêtée plus tôt.
 
 ## États d'interaction
 
@@ -264,6 +266,22 @@ Constat : aucun arrêt masqué, barre de panier collée comprise. `workshop.spec
 ce critère par déclaration — `position: sticky` et marge de défilement suffisante ; ce
 relevé le vérifie par constat.
 Suite : —
+
+### Les sept écrans et l'atelier — critère WCAG 2.5.8
+
+État : ok
+Vérifié le : 2026-12-03
+Méthode : `tests/e2e/cibles.spec.ts`, Chromium sous Playwright, 1080 × 1920. Boîte de
+chaque élément interactif mesurée sur le rendu, seuil de 44 × 44 pixels — celui du projet,
+plus strict que les 24 × 24 du critère.
+Constat : aucune cible sous le seuil. Deux mesures devaient être corrigées pour que le
+relevé veuille dire quelque chose. La cible d'une case à cocher est l'union de la case et
+de son étiquette, un clic sur l'étiquette activant le contrôle : les cases mesurent 24 × 24
+et leur cible utile plus de mille pixels de large. Le lien d'évitement garde une boîte de
+38 × 30 hors focus, découpée par `clip-path` et donc hors d'atteinte de tout pointeur ; avec
+le focus il mesure 233 × 60.
+Suite : — ; le seuil est tenu par le pipeline, la règle `target-size` d'axe-core étant
+expérimentale et absente de l'exécution par défaut.
 
 ### Les sept écrans — critère 12.8
 
