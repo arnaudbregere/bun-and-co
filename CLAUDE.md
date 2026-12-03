@@ -121,7 +121,19 @@ dans `DESIGN.md` :
 
 ## Accessibilité
 
-Référentiel RGAA 4.1, vérifié en continu et non en fin de projet.
+Référentiel RGAA 4.1. Ce qui est vérifiable par un outil l'est à chaque demande de
+fusion ; le reste tient à une vérification manuelle portée par `docs/audit-rgaa.md`. La
+frontière entre les deux est écrite, parce qu'un pipeline vert ne vaut pas conformité : le
+lot 6 a livré le ticket avec onze contrôles verts et une non-conformité au test 13.1.3.
+
+Outillé, à chaque demande de fusion : axe-core sur chaque écran traversé, `pnpm contrasts`
+sur les paires déclarées, `eslint-plugin-vuejs-accessibility` sur les gabarits, et le
+détecteur Impeccable sur le rendu construit.
+
+Manuel, sur la grille : les quinze critères qu'aucun outil ne juge, dont les limites de
+temps, l'ordre de tabulation, la pertinence des alternatives et des étiquettes, le texte à
+200 %, le contenu à 320 pixels de large, et l'écoute au lecteur d'écran. La grille nomme
+les quinze et la méthode de chacun.
 
 Le RGAA 4.1 transpose WCAG 2.1 niveau AA. Le projet visant WCAG 2.2 niveau AA, quatre
 critères ajoutés par la version 2.2 s'appliquent en plus du référentiel : 2.4.11 sur le

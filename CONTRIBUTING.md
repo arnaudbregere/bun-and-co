@@ -137,6 +137,21 @@ Toute contribution qui ajoute de l'interface respecte le RGAA 4.1. Un composant 
 accès clavier, sans étiquette ou sans contraste suffisant est refusé, même si ses tests
 unitaires passent.
 
+Les commandes listées plus haut ne couvrent pas tout le référentiel. Quinze critères
+échappent à l'outillage, et le lot 6 a livré le ticket avec onze contrôles verts et une
+non-conformité au test 13.1.3, demande #142. Ces quinze critères, leur méthode de
+vérification et leur état écran par écran vivent dans `docs/audit-rgaa.md`.
+
+**Condition de livraison.** Une demande de fusion qui ajoute un écran ou un composant
+interactif renseigne les lignes de la grille qu'elle touche, et dit lesquelles dans sa
+description. Un `?` laissé en place est une réponse acceptable s'il est assumé ; une ligne
+jamais regardée ne l'est pas.
+
+Cette condition ne s'applique ni à un correctif de style, ni à un changement d'outillage,
+ni à une modification de documentation. Le projet est développé en solo : une vérification
+manuelle imposée à chaque demande de fusion serait sautée, et ce fichier décrirait une
+pratique qui n'a pas lieu.
+
 ## Étiquettes et jalons
 
 Les étiquettes reprennent les types de Conventional Commits : `feat`, `fix`, `a11y`,
