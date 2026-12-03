@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // Écran de paiement, demande #126. Le titre, le retour et l'audit de l'écran
 // vide sont vérifiés par `parcours.spec.ts` ; ce fichier porte ce qui lui est
@@ -168,9 +168,7 @@ test('aucun retour en arrière après la confirmation', async ({ page }) => {
 test('l’écran de paiement ne présente aucune violation détectée par axe', async ({ page }) => {
   await avecUneCommande(page, ['Bacon'])
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })

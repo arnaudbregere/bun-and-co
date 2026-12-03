@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // Les sept écrans, exigence EF-001. Le contenu de chacun arrive avec sa propre
 // demande de fusion ; ce fichier vérifie la structure du parcours, qui ne
@@ -99,10 +99,8 @@ for (const ecran of ECRANS) {
   }) => {
     await page.goto(ecran.chemin)
 
-    const resultats = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze()
+    const resultats = await violationsAxe(page)
 
-    expect(resultats.violations).toEqual([])
+    expect(resultats).toEqual([])
   })
 }

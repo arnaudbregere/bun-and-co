@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { waitForHydration } from './hydration'
+import { violationsAxe } from './axe'
 
 // Écran du panier, demande #125. Le titre, le retour et l'audit de l'écran vide
 // sont vérifiés par `parcours.spec.ts` ; ce fichier porte ce qui lui est
@@ -277,11 +277,9 @@ test('le panier rempli ne présente aucune violation détectée par axe', async 
   await ajouter(page, ['Bacon'])
   await ouvrirLePanier(page)
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })
 
 test('la confirmation ouverte ne présente aucune violation détectée par axe', async ({ page }) => {
@@ -291,9 +289,7 @@ test('la confirmation ouverte ne présente aucune violation détectée par axe',
   await retraitDeLaLigne(page).click()
   await expect(confirmation(page)).toBeVisible()
 
-  const resultats = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const resultats = await violationsAxe(page)
 
-  expect(resultats.violations).toEqual([])
+  expect(resultats).toEqual([])
 })

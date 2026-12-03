@@ -7,9 +7,18 @@ import { waitForHydration } from './hydration'
 // valeur attendue d'une borne où l'on commande au doigt : c'est ce seuil-là que
 // ce fichier applique, et non celui du critère.
 //
-// Aucune barrière n'existait : la règle `target-size` d'axe-core est
-// expérimentale et ne tourne pas dans l'exécution par défaut, donc les audits
-// du parcours ne disaient rien de ce critère.
+// Ce que l'outillage couvrait déjà, contrairement à ce que la demande #151
+// supposait : axe-core 4.14.1 évalue la règle `target-size` dès que
+// l'étiquette `wcag22aa` est passée, et elle passait sur les quinze cibles de
+// la carte. Vérifié en conduisant la demande #157. Le seuil de cette règle est
+// celui du critère, 24 × 24, et c'est le seul que le pipeline tenait.
+//
+// Ce que ce fichier ajoute : le seuil du projet, 44 × 44, soit près du double ;
+// la cible utile d'une case à cocher, qu'axe-core juge sur la seule case ; et
+// les écrans assemblés plutôt que les composants.
+//
+// Le dialogue d'inactivité, lui, n'avait aucune barrière : son audit omettait
+// `wcag22aa`, donc `target-size` n'y tournait pas. C'est la demande #157.
 //
 // Deux mesures sont fausses si on les prend naïvement, et les deux ont été
 // relevées en conduisant la demande #151 :
