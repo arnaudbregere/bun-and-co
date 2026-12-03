@@ -62,7 +62,7 @@ Deux réserves sur cette colonne, à ne pas perdre de vue pendant l'audit :
 
 - `tests/e2e/inactivite.spec.ts` appelle axe-core sans l'étiquette `wcag22aa`, là où les
   autres fichiers l'incluent. Le dialogue d'inactivité est donc audité sur un jeu de
-  règles plus étroit que le reste du parcours ;
+  règles plus étroit que le reste du parcours, ce que traite la demande #157 ;
 - le détecteur Impeccable ne voit que l'état initial des pages. Les états d'interaction
   relèvent de la demande #154.
 
